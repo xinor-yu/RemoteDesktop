@@ -32,6 +32,8 @@ artifacts — not against the README's self-description.
 | A4 | No CI | High | Added GitHub Actions (Go on Linux, C++ on Windows x64/x86) |
 | A5 | README only in Chinese; GitHub default display unprofessional | Medium | Added English `README.md`, moved Chinese to `README.zh-CN.md` |
 | A6 | README/code referenced ~15 non-existent docs (`PROTOCOL.md`, `SESSION_MODEL.md`, `COMPATIBILITY.md`, …) | High | Created all referenced docs under `docs/` |
+| A7 | **Data race** in the relay: `cleanupAsksFor()` read the lazily created `asks` / `connTokens` fields while `tokenStore()` wrote them from another goroutine | High | Found by `go test -race` in CI. Lazy creation is now mutex-guarded and the teardown path uses a non-allocating accessor; `-race` is green |
+| A8 | `gofmt` drift in 14 relay files | Low | Formatted, and CI now enforces `gofmt -l` |
 
 ### Remaining (disclosed, not hidden)
 

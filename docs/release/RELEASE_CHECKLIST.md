@@ -28,17 +28,20 @@ Preparation items for publishing RemoteDesktop v1.0.0 to GitHub.
 
 ## 3. Release (v1.0.0)
 
-- [x] Tag: `v1.0.0`
-- [x] Release notes: see `CHANGELOG.md`
-- [x] Assets: the pre-built release package (regenerate via `package.ps1 -Version 1.0.0`)
-- [ ] Attach `RemoteDesktop-1.0.0.zip` + `checksums.txt` to the GitHub Release
+- [x] Tag: `v1.0.0` — re-pointed to the final commit (`e5dcf6d`) after the CI-discovered race fix.
+      The tag existed for a few minutes with no Release attached and no consumers, so re-pointing it
+      was the correct way to keep tag, source, and binaries identical. No branch history was rewritten.
+- [x] Release notes: `CHANGELOG.md` + the GitHub Release description
+- [x] Assets uploaded: `RemoteDesktop-1.0.0.zip` (17 files: x64/x86 clients, three relay platforms,
+      checksums, VERSION, quick-start) and `RemoteDesktop-1.0.0-checksums.txt`
+- [x] Release URL: https://github.com/xinor-yu/RemoteDesktop/releases/tag/v1.0.0
 
 ## 4. Pre-push final checks
 
-- [ ] `git add -A && git status` — confirm no build/, release/, logs, or `.workbuddy/` tracked
-- [ ] Secret scan clean (no real IPs, tokens, keys)
-- [ ] CI passes on first push
-- [ ] `README.md` renders correctly (table of contents links resolve)
+- [x] `git add -A && git status` — no `build/`, `release/`, logs, or `.workbuddy/` tracked
+- [x] Secret scan clean (no real IPs, tokens, keys); packaged binaries scanned too
+- [x] CI passes (Go `gofmt`/`vet`/`-race` on Linux; C++ x64 + unit tests, and C++ x86 on Windows)
+- [x] `README.md` renders with working table-of-contents anchors
 
 ## 5. Do NOT do
 
