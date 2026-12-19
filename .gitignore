@@ -1,7 +1,7 @@
 # ---- build outputs ----
-build/
-release/
-out/
+/build/
+/release/
+/out/
 obj/
 bin/
 *.obj
@@ -30,6 +30,9 @@ go.zip
 .vscode/
 *.user
 *.suo
+
+# ---- local assistant memory ----
+.workbuddy/
 
 # ---- local / secrets ----
 *.local

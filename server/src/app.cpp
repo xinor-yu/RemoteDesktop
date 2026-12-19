@@ -45,7 +45,7 @@ std::string RelayConnectHint(int code, const std::string& detail) {
       // came back. If a browser/PowerShell on the same machine can still reach
       // the relay, the block is per-process (security software), not the network.
       return "（到中继的出站 TCP 不通：SYN 无应答。若同一台机器上 Test-NetConnection/浏览器"
-             "能连上 120.26.62.220:7443，则几乎可以确定是本机安全软件按进程拦截了 "
+             "能连上 relay.example.com:7443，则几乎可以确定是本机安全软件按进程拦截了 "
              "remotedesktop.exe 的出站 —— 请把该 exe 加入白名单；否则是网络/代理异常，或云"
              "服务器安全组未放行本机公网 IP）";
     case WSAEHOSTUNREACH:

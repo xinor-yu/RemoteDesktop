@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # ------------------------------------------------------------------
+  # Go relay: vet + race tests on Linux (race detector needs a 64-bit
+  # C toolchain, which ubuntu-latest provides out of the box).
+  # ------------------------------------------------------------------
+  relay:
+    name: Relay (Go)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: relay
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+          cache-dependency-path: relay/go.mod
+      - name: go vet
+        run: go vet ./...
+      - name: go test (-race)
+        run: go test -race -count=1 ./...
+
+  # ------------------------------------------------------------------
+  # C++ client/server/app + embedded relay: build and unit tests on
+  # Windows with MSVC (the project links Windows system DLLs only).
+  # ------------------------------------------------------------------
+  cpp:
+    name: C++ build & unit tests (x64)
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+          cache-dependency-path: relay/go.mod
+      - name: Build embedded relay (Go)
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build/build-go.ps1 -Target build
+      - name: Build C++ (x64 Release)
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build/build.ps1 -Target all -Arch x64 -Configuration Release
+      - name: Common library unit tests
+        run: .\build\x64\Release\common_tests.exe
+      - name: Extensions unit tests
+        run: .\build\x64\Release\ext_tests.exe
+
+  # ------------------------------------------------------------------
+  # Optional x86 build to prove the /MT static-CRT 32-bit path compiles.
+  # ------------------------------------------------------------------
+  cpp-x86:
+    name: C++ build (x86)
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+          cache-dependency-path: relay/go.mod
+      - name: Build embedded relay (Go)
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build/build-go.ps1 -Target build
+      - name: Build C++ (x86 Release)
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build/build.ps1 -Target all -Arch x86 -Configuration Release

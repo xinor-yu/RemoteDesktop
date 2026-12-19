@@ -215,12 +215,12 @@ TEST(NetLoopbackTcp) {
 // ---------------------------------------------------------------- TLS policy
 TEST(TlsPeerPolicy) {
   // A remote peer without a pin must never be treated as "unverified ok".
-  CHECK(!rdp::TlsAllowUnverifiedPeer("120.26.62.220", ""));
+  CHECK(!rdp::TlsAllowUnverifiedPeer("203.0.113.10", ""));
   CHECK(!rdp::TlsAllowUnverifiedPeer("example.com", ""));
   CHECK(!rdp::TlsAllowUnverifiedPeer("192.168.5.5", ""));
   CHECK(!rdp::TlsAllowUnverifiedPeer("8.8.8.8", ""));
   // A pin always selects manual validation + strict fingerprint comparison.
-  CHECK(rdp::TlsAllowUnverifiedPeer("120.26.62.220", "00112233445566778899aabbccddeeff"));
+  CHECK(rdp::TlsAllowUnverifiedPeer("203.0.113.10", "00112233445566778899aabbccddeeff"));
   // Loopback is the only unverified-without-pin case (local relay only).
   CHECK(rdp::TlsAllowUnverifiedPeer("127.0.0.1", ""));
   CHECK(rdp::TlsAllowUnverifiedPeer("127.255.255.255", ""));
@@ -234,7 +234,7 @@ TEST(TlsPeerPolicy) {
   CHECK(!rdp::IsLoopbackHost("::2"));
   CHECK(!rdp::IsLoopbackHost("0.0.0.0"));
   CHECK(!rdp::IsLoopbackHost("192.168.1.1"));
-  CHECK(!rdp::IsLoopbackHost("120.26.62.220"));
+  CHECK(!rdp::IsLoopbackHost("203.0.113.10"));
   CHECK(!rdp::IsLoopbackHost("example.com"));
   CHECK(!rdp::IsLoopbackHost(""));
 }
