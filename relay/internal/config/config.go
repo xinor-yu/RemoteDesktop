@@ -135,19 +135,19 @@ type Config struct {
 // Default returns the frozen PROTO-1 defaults.
 func Default() Config {
 	return Config{
-		Listen:                DefaultListen,
-		HandshakeTimeout:      Duration(DefaultHandshakeTimeout),
-		ClientMatchTimeout:    Duration(DefaultClientMatchTimeout),
-		SlotAttachTimeout:     Duration(DefaultSlotAttachTimeout),
-		ControlIdleTimeout:    Duration(DefaultControlIdleTimeout),
-		ControlPingPeriod:     Duration(DefaultControlPingPeriod),
-		DrainTimeout:          Duration(DefaultDrainTimeout),
-		MaxLineBytes:          DefaultMaxLineBytes,
-		MaxPendingClients:     DefaultMaxPendingClients,
-		MaxClientsPerSession:  DefaultMaxClientsPerSession,
-		MaxSlotsPerSession:    DefaultMaxSlotsPerSession,
-		LogLevel:              DefaultLogLevel,
-		LogFile:               "",
+		Listen:               DefaultListen,
+		HandshakeTimeout:     Duration(DefaultHandshakeTimeout),
+		ClientMatchTimeout:   Duration(DefaultClientMatchTimeout),
+		SlotAttachTimeout:    Duration(DefaultSlotAttachTimeout),
+		ControlIdleTimeout:   Duration(DefaultControlIdleTimeout),
+		ControlPingPeriod:    Duration(DefaultControlPingPeriod),
+		DrainTimeout:         Duration(DefaultDrainTimeout),
+		MaxLineBytes:         DefaultMaxLineBytes,
+		MaxPendingClients:    DefaultMaxPendingClients,
+		MaxClientsPerSession: DefaultMaxClientsPerSession,
+		MaxSlotsPerSession:   DefaultMaxSlotsPerSession,
+		LogLevel:             DefaultLogLevel,
+		LogFile:              "",
 	}
 }
 

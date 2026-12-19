@@ -11,19 +11,19 @@ import (
 func TestDefault(t *testing.T) {
 	c := Default()
 	want := Config{
-		Listen:                ":7443",
-		HandshakeTimeout:      Duration(10 * time.Second),
-		ClientMatchTimeout:    Duration(30 * time.Second),
-		SlotAttachTimeout:     Duration(30 * time.Second),
-		ControlIdleTimeout:    Duration(90 * time.Second),
-		ControlPingPeriod:     Duration(30 * time.Second),
-		DrainTimeout:          Duration(2 * time.Second),
-		MaxLineBytes:          512,
-		MaxPendingClients:     32,
-		MaxClientsPerSession:  8,
-		MaxSlotsPerSession:    8,
-		LogLevel:              "info",
-		LogFile:               "",
+		Listen:               ":7443",
+		HandshakeTimeout:     Duration(10 * time.Second),
+		ClientMatchTimeout:   Duration(30 * time.Second),
+		SlotAttachTimeout:    Duration(30 * time.Second),
+		ControlIdleTimeout:   Duration(90 * time.Second),
+		ControlPingPeriod:    Duration(30 * time.Second),
+		DrainTimeout:         Duration(2 * time.Second),
+		MaxLineBytes:         512,
+		MaxPendingClients:    32,
+		MaxClientsPerSession: 8,
+		MaxSlotsPerSession:   8,
+		LogLevel:             "info",
+		LogFile:              "",
 	}
 	if c != want {
 		t.Fatalf("Default() = %+v, want %+v", c, want)

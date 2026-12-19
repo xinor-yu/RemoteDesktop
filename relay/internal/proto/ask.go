@@ -1,4 +1,4 @@
-﻿package proto
+package proto
 
 import (
 	"regexp"
@@ -118,7 +118,3 @@ func ParseAskLine(line string) (*AskMsg, *Error) {
 	}
 	return m, nil
 }
-
-
-
-

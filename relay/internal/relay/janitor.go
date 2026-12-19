@@ -70,17 +70,19 @@ func (s *Server) notifyAskExpired(a Ask) {
 
 // cleanupAsksFor releases every pending request touching keyHash and revokes
 // unused connection tokens. Called from the session teardown path.
+//
+// It must read the stores through pendingStores: the fields are written
+// concurrently by the first askStore/tokenStore call, so reading them directly
+// here is a data race.
 func (s *Server) cleanupAsksFor(keyHash string) {
-	if s.asks == nil && s.connTokens == nil {
-		return
-	}
-	if s.asks != nil {
-		for _, a := range s.asks.CancelKey(keyHash) {
+	asks, tokens := s.pendingStores()
+	if asks != nil {
+		for _, a := range asks.CancelKey(keyHash) {
 			s.notifyAskExpired(a)
 		}
 	}
-	if s.connTokens != nil {
-		if n := s.connTokens.RevokeByKey(keyHash); n > 0 {
+	if tokens != nil {
+		if n := tokens.RevokeByKey(keyHash); n > 0 {
 			s.log.Info("token_revoked", "keyHash", keyHash, "count", n)
 		}
 	}

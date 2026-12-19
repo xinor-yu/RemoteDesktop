@@ -37,18 +37,17 @@ type Server struct {
 	cfg config.Config
 	log *slog.Logger
 
-	mu       sync.Mutex
-	sessions map[string]*session // keyHash -> active control session
-	tokens   map[string]*session // slotToken -> session
-	asks     *AskStore           // pending control requests (ASK)
-	askOnce  sync.Once
+	mu          sync.Mutex
+	sessions    map[string]*session // keyHash -> active control session
+	tokens      map[string]*session // slotToken -> session
+	asks        *AskStore           // pending control requests (ASK)
 	connTokens  *ConnTokenStore
+	storeMu     sync.Mutex // guards the lazy creation of asks / connTokens
 	janitorOnce sync.Once
 	janitorStop chan struct{}
-	connTokOnce sync.Once
-	conns    map[net.Conn]string // live connections (for shutdown)
-	ln       net.Listener
-	closing  bool
+	conns       map[net.Conn]string // live connections (for shutdown)
+	ln          net.Listener
+	closing     bool
 
 	pending atomic.Int32 // globally unpaired clients
 
@@ -379,6 +378,3 @@ func (s *Server) logGauge(reason string) {
 }
 
 func durMS(since time.Time) int64 { return time.Since(since).Milliseconds() }
-
-
-

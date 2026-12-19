@@ -1,4 +1,4 @@
-﻿package relay
+package relay
 
 import (
 	"testing"
@@ -255,6 +255,3 @@ func TestAskProtoRoundTrip(t *testing.T) {
 		t.Fatal("bad version must be rejected")
 	}
 }
-
-
-

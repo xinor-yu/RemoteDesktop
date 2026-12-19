@@ -1,4 +1,4 @@
-﻿package relay
+package relay
 
 import (
 	"bufio"
@@ -487,6 +487,3 @@ func (s *Server) releasePending() {
 		s.pending.Store(0)
 	}
 }
-
-
-

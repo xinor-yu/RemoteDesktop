@@ -1,4 +1,4 @@
-﻿package relay
+package relay
 
 import (
 	"bufio"
@@ -233,4 +233,3 @@ func isBenignIOErr(err error) bool {
 		errors.Is(err, net.ErrClosed) ||
 		errors.Is(err, io.ErrClosedPipe)
 }
-

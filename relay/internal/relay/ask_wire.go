@@ -1,4 +1,4 @@
-﻿package relay
+package relay
 
 import (
 	"strings"
@@ -13,16 +13,34 @@ const askTTL = 30 * time.Second
 // askStore returns the server-wide pending request table, created on first use
 // so the constructor does not need to know about this feature.
 func (s *Server) askStore() *AskStore {
-	s.askOnce.Do(func() {
+	s.storeMu.Lock()
+	if s.asks == nil {
 		s.asks = NewAskStore(askTTL)
-		s.startJanitor()
-	})
-	return s.asks
+	}
+	asks := s.asks
+	s.storeMu.Unlock()
+	// startJanitor is Once-guarded and idempotent; call it outside the lock so
+	// the janitor goroutine never blocks on storeMu.
+	s.startJanitor()
+	return asks
 }
 
 func (s *Server) tokenStore() *ConnTokenStore {
-	s.connTokOnce.Do(func() { s.connTokens = NewConnTokenStore(0) })
+	s.storeMu.Lock()
+	defer s.storeMu.Unlock()
+	if s.connTokens == nil {
+		s.connTokens = NewConnTokenStore(0)
+	}
 	return s.connTokens
+}
+
+// pendingStores returns the lazily created stores without creating them. The
+// teardown path must not allocate: it can run concurrently with Shutdown, and
+// creating the ask store would also start the janitor goroutine.
+func (s *Server) pendingStores() (*AskStore, *ConnTokenStore) {
+	s.storeMu.Lock()
+	defer s.storeMu.Unlock()
+	return s.asks, s.connTokens
 }
 
 // handleAskLine dispatches one control line that belongs to the ASK extension.
@@ -44,7 +62,8 @@ func (s *Server) handleAskLine(sess *session, line string) bool {
 }
 
 // handleHelp forwards a reverse-assistance request ("please control my PC"):
-//   HELP 1 <targetKey> <fromId> <fromName>   ->  target receives: HELPREQ 1 <fromId> <fromName>
+//
+//	HELP 1 <targetKey> <fromId> <fromName>   ->  target receives: HELPREQ 1 <fromId> <fromName>
 func (s *Server) handleHelp(sess *session, line string) {
 	fields := strings.Split(line, " ")
 	if len(fields) != 5 || fields[0] != "HELP" || fields[1] != "1" || fields[2] == "" || fields[3] == "" {
@@ -140,8 +159,8 @@ func (s *Server) handleAskRsp(sess *session, line string) {
 	connTok := ""
 	if decision == "accept" {
 		tok, terr := // The device that will dial in is the asked target; the device that will be
-		// connected to is the asker.
-		s.tokenStore().Bind(ask.ID, ask.AskerKey, ask.TargetKey)
+			// connected to is the asker.
+			s.tokenStore().Bind(ask.ID, ask.AskerKey, ask.TargetKey)
 		if terr != nil {
 			s.log.Error("ask_token_bind_failed", "ask", ask.ID, "err", terr.Error())
 			decision = "deny"
@@ -161,8 +180,3 @@ func (s *Server) handleAskRsp(sess *session, line string) {
 		_ = sess.send(proto.EncodeERR(proto.CodeBadMessage))
 	}
 }
-
-
-
-
-

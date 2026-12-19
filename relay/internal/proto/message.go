@@ -1,4 +1,4 @@
-﻿package proto
+package proto
 
 import (
 	"strconv"
@@ -47,14 +47,14 @@ func (k Kind) String() string {
 // KEY must never be logged or retained (PROTOCOL.md §3, §12). LineLen is safe
 // to log.
 type Message struct {
-	Kind    Kind
-	Version int
-	Key     string // REG / CONN only — never log
-	Name    string // serverName (REG) / clientName (CONN)
-	Token   string // slotToken (SLOT)
+	Kind      Kind
+	Version   int
+	Key       string // REG / CONN only — never log
+	Name      string // serverName (REG) / clientName (CONN)
+	Token     string // slotToken (SLOT)
 	ConnToken string // one-time connection token (CONN conn=<token>), never logged
-	JoinID  string // joinID (SLOT)
-	LineLen int
+	JoinID    string // joinID (SLOT)
+	LineLen   int
 }
 
 // splitFields validates §2 encoding (printable ASCII, single-space separated,
@@ -237,7 +237,9 @@ func EncodeMATCH(joinID string) []byte {
 }
 
 // EncodeJOINWithGrant encodes the extended control-channel line
-//   JOIN 1 <joinID> <clientName> askgrant=<askId>
+//
+//	JOIN 1 <joinID> <clientName> askgrant=<askId>
+//
 // The extra field is written only by the relay, and only when a control
 // request has been accepted for this pairing. EncodeJOIN keeps emitting the
 // original three-field form so ordinary connections are byte-identical.
@@ -263,7 +265,3 @@ func EncodePONG() []byte { return []byte("PONG " + strconv.Itoa(Version) + CRLF)
 
 // EncodeBYE encodes the graceful-shutdown notification: BYE 1.
 func EncodeBYE() []byte { return []byte("BYE " + strconv.Itoa(Version) + CRLF) }
-
-
-
-

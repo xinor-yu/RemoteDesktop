@@ -1,4 +1,4 @@
-﻿package relay
+package relay
 
 import (
 	"crypto/rand"
@@ -30,11 +30,11 @@ type ConnToken struct {
 
 // ConnTokenStore hands out and consumes connection tokens.
 type ConnTokenStore struct {
-	mu     sync.Mutex
-	ttl    time.Duration
-	now    func() time.Time
-	byVal  map[string]*ConnToken
-	byAsk  map[string]string // askID -> token value (one live token per ask)
+	mu    sync.Mutex
+	ttl   time.Duration
+	now   func() time.Time
+	byVal map[string]*ConnToken
+	byAsk map[string]string // askID -> token value (one live token per ask)
 }
 
 // NewConnTokenStore creates a store; ttl <= 0 means 60s.
@@ -143,4 +143,3 @@ func (s *ConnTokenStore) SetClock(fn func() time.Time) {
 	s.now = fn
 	s.mu.Unlock()
 }
-

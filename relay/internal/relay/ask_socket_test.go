@@ -1,4 +1,4 @@
-﻿package relay
+package relay
 
 import (
 	"strings"
@@ -150,5 +150,3 @@ func TestAskSocketExpiryWithoutToken(t *testing.T) {
 	// timeout, so one tick of the 5s janitor plus slack is covered.
 	b.expectPrefix("ASKRSP 1 "+askID+" expired", 12*time.Second)
 }
-
-

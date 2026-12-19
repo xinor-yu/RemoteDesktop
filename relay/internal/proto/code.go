@@ -1,4 +1,4 @@
-﻿// Package proto implements the PROTO-1 handshake line protocol defined in
+// Package proto implements the PROTO-1 handshake line protocol defined in
 // docs/PROTOCOL.md (§2 framing, §3 identifiers, §4 handshake, §5 control
 // messages, §11 error codes).
 //
@@ -117,4 +117,3 @@ func CodeOf(err error) (Code, bool) {
 	}
 	return 0, false
 }
-

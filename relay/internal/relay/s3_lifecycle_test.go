@@ -1,4 +1,4 @@
-﻿package relay
+package relay
 
 import (
 	"testing"
@@ -62,4 +62,3 @@ func stringIndex(s, sub string) int {
 	}
 	return -1
 }
-

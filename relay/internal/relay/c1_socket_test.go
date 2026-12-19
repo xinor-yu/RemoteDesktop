@@ -1,4 +1,4 @@
-﻿package relay
+package relay
 
 import (
 	"strings"
@@ -104,4 +104,3 @@ func TestC1DenyHasNoToken(t *testing.T) {
 		t.Fatalf("deny reply = %q, must be deny without token", rsp)
 	}
 }
-
