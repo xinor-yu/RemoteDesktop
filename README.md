@@ -1,5 +1,10 @@
 # RemoteDesktop — cross-network remote desktop / remote assistance
 
+[![CI](https://github.com/xinor-yu/RemoteDesktop/actions/workflows/ci.yml/badge.svg)](https://github.com/xinor-yu/RemoteDesktop/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Platform: Windows](https://img.shields.io/badge/client-Windows%2010%2F11-blue)
+![Go](https://img.shields.io/badge/relay-Go%201.21%2B-00ADD8)
+
 A **cross-network remote desktop and remote-assistance system** for Windows. Two machines,
 each running a single `RemoteDesktop.exe`, rendezvous through a self-hosted relay by **device ID** —
 no public IP, no port forwarding, no installers. One side views and (after explicit consent)

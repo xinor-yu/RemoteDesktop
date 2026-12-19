@@ -29,6 +29,14 @@ All notable changes to RemoteDesktop are documented here.
 - Release documentation under `docs/release/` and resume materials under `docs/resume/`.
 - Removed a real relay IP from documentation and test literals.
 
+### Fixed
+
+- **Data race in the relay's lazy stores** (found by `go test -race` in CI, not reproducible on the
+  development host). `cleanupAsksFor` read `asks` / `connTokens` directly while `askStore` /
+  `tokenStore` wrote them from another goroutine. Lazy creation is now guarded by a mutex and the
+  teardown path uses a read-only accessor that never allocates or starts the janitor.
+- `gofmt` drift across the relay package; CI now enforces `gofmt -l` on every push.
+
 ### Known limitations
 
 - Side channel (command / download / file transfer) is host-side complete but viewer-side disabled
