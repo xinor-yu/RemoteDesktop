@@ -1,0 +1,71 @@
+// client/resources/client.rc — Chinese UI resources, stored as UTF-8.
+//
+// The build script invokes rc.exe without a code page flag, so the pragma below
+// is what makes the UTF-8 literals below correct in the compiled resource.
+#pragma code_page(65001)
+
+#include "..\include\rdp_client\resource.h"
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "文件(&F)"
+    BEGIN
+        MENUITEM "连接(&C)",            IDM_FILE_CONNECT
+        MENUITEM "断开(&D)",            IDM_FILE_DISCONNECT
+        MENUITEM SEPARATOR
+        MENUITEM "退出(&X)",            IDM_FILE_EXIT
+    END
+    POPUP "查看(&V)"
+    BEGIN
+        MENUITEM "请求控制(&R)",        IDM_VIEW_REQUEST_CONTROL
+    END
+    POPUP "工具(&T)"
+    BEGIN
+        MENUITEM "发送命令(&E)",        IDM_TOOLS_EXEC
+        MENUITEM "下载文件(&G)",        IDM_TOOLS_DOWNLOAD
+    END
+    POPUP "帮助(&H)"
+    BEGIN
+        MENUITEM "关于(&A)",            IDM_HELP_ABOUT
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE           "RDP 主控端"
+    IDS_LBL_RELAY           "中继地址:"
+    IDS_LBL_PORT            "端口:"
+    IDS_LBL_KEY             "配对密钥:"
+    IDS_LBL_STATUS          "状态:"
+    IDS_LBL_CMD             "命令:"
+    IDS_LBL_URL             "下载地址:"
+    IDS_LBL_LOG             "日志:"
+    IDS_BTN_CONNECT         "连接"
+    IDS_BTN_DISCONNECT      "断开"
+    IDS_BTN_CONTROL         "请求控制"
+    IDS_BTN_EXEC            "发送命令"
+    IDS_BTN_DOWNLOAD        "下载"
+    IDS_MENU_FILE           "文件"
+    IDS_MENU_CONNECT        "连接"
+    IDS_MENU_DISCONNECT     "断开"
+    IDS_MENU_EXIT           "退出"
+    IDS_MENU_VIEW           "查看"
+    IDS_MENU_CONTROL        "请求控制"
+    IDS_MENU_TOOLS          "工具"
+    IDS_MENU_EXEC           "发送命令"
+    IDS_MENU_DOWNLOAD       "下载文件"
+    IDS_MENU_HELP           "帮助"
+    IDS_MENU_ABOUT          "关于"
+    IDS_STATE_IDLE          "就绪"
+    IDS_STATE_CONNECTING    "正在连接中继…"
+    IDS_STATE_WAITING       "等待被控端…"
+    IDS_STATE_MATCHED       "已配对，正在读取 invitation…"
+    IDS_STATE_INVITE        "invitation 已就绪，正在准备查看器…"
+    IDS_STATE_STREAMING     "已连接（观看中）"
+    IDS_STATE_DISCONNECTED  "已断开"
+    IDS_STATE_ERROR         "错误"
+    IDS_ABOUT_TEXT          "RDP 主控端\n原生 Win32 + OLE(RDPViewer) 主控端\n协议: PROTO-1\n仅用于已授权的远程协助"
+    IDS_SC_UNAVAILABLE      "虚拟通道不可用，命令/下载功能已禁用"
+    IDS_KEY_INVALID         "配对密钥必须为 8..64 个字符，且只允许 A-Z a-z 0-9 _ -"
+    IDS_VIEWER_PANE         "查看器"
+END

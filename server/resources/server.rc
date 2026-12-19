@@ -1,0 +1,62 @@
+// server/resources/server.rc — native Win32 resources (UTF-8 source, Chinese UI text).
+// The UI itself is created programmatically in main_window.cpp; this file carries the
+// menu, string table and version info that must live in the executable.
+#pragma code_page(65001)
+
+#include <windows.h>
+#include "resource_ids.h"
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "文件(&F)"
+    BEGIN
+        MENUITEM "启动服务(&S)",        IDM_START
+        MENUITEM "停止服务(&T)",        IDM_STOP
+        MENUITEM SEPARATOR
+        MENUITEM "复制 KEY(&K)",        IDM_COPY_KEY
+        MENUITEM SEPARATOR
+        MENUITEM "退出(&X)",            IDM_EXIT
+    END
+    POPUP "帮助(&H)"
+    BEGIN
+        MENUITEM "关于(&A)...",         IDM_ABOUT
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDC_STATIC_RELAY,   "Relay 地址"
+    IDC_STATIC_KEY,     "配对 KEY"
+    IDC_STATIC_STATUS,  "状态"
+    IDC_STATIC_INVITE,  "邀请"
+    IDC_STATIC_VC,      "虚拟通道"
+    IDC_STATIC_LOG,     "日志"
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 0,1,0,0
+ PRODUCTVERSION 0,1,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName",      "RDP Remote Project"
+            VALUE "FileDescription",  "RDP 被控端"
+            VALUE "FileVersion",      "0.1.0.0"
+            VALUE "InternalName",     "RdpServer"
+            VALUE "OriginalFilename", "RdpServer.exe"
+            VALUE "ProductName",      "RDP Remote"
+            VALUE "ProductVersion",   "0.1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END

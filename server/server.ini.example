@@ -1,0 +1,16 @@
+﻿; server.ini.example -- copy to server.ini next to RdpServer.exe
+[relay]
+host=127.0.0.1
+port=7443
+[key]
+value=CHANGE-ME-12345678
+[sharing]
+attendee_limit=5
+allow_control=prompt
+[download]
+dir=downloads
+max_mb=256
+allow_hosts=
+[log]
+level=info
+file=logs\server.log

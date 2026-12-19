@@ -1,0 +1,12 @@
+﻿; client.ini.example -- copy to client.ini next to RdpClient.exe
+[relay]
+host=127.0.0.1
+port=7443
+[key]
+value=CHANGE-ME-12345678
+[viewer]
+smart_sizing=1
+request_control=0
+[log]
+level=info
+file=logs\client.log

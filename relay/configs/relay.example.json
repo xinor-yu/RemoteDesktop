@@ -1,0 +1,15 @@
+{
+  "listen": ":7443",
+  "handshakeTimeout": "10s",
+  "clientMatchTimeout": "30s",
+  "slotAttachTimeout": "30s",
+  "controlIdleTimeout": "90s",
+  "controlPingInterval": "30s",
+  "drainTimeout": "2s",
+  "maxLineBytes": 512,
+  "maxPendingClients": 32,
+  "maxClientsPerSession": 8,
+  "maxSlotsPerSession": 8,
+  "logLevel": "info",
+  "logFile": ""
+}
