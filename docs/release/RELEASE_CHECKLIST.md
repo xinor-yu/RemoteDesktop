@@ -9,7 +9,7 @@ Preparation items for publishing RemoteDesktop v1.0.0 to GitHub.
 - [x] `LICENSE` (MIT)
 - [x] `.gitignore` (build/, release/, logs, secrets, toolchains, IDE)
 - [x] `.gitattributes` (CRLF/LF normalization)
-- [x] English `README.md` + Chinese `README.zh-CN.md`
+- [x] Chinese `README.md` (repository default) + English `README.en.md`
 - [x] `docs/` (architecture, protocol, session, security, build, testing, compatibility, known issues, user guide)
 - [x] `.github/workflows/ci.yml` (Go on Linux, C++ on Windows x64/x86)
 - [x] `docs/release/` (this set)

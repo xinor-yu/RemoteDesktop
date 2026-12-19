@@ -21,7 +21,7 @@ All notable changes to RemoteDesktop are documented here.
 
 ### Engineering hygiene (release preparation)
 
-- English `README.md` + Chinese `README.zh-CN.md`.
+- Chinese `README.md` (repository default) + English `README.en.md`.
 - Full `docs/` set (architecture, protocol, session, security, build, testing, compatibility,
   known issues, user guide).
 - MIT `LICENSE`.

@@ -30,7 +30,7 @@ artifacts — not against the README's self-description.
 | A2 | Real host IP embedded in a diagnostic string in `server/src/app.cpp` | Low | Replaced with `relay.example.com` |
 | A3 | No `LICENSE` | High | Added MIT |
 | A4 | No CI | High | Added GitHub Actions (Go on Linux, C++ on Windows x64/x86) |
-| A5 | README only in Chinese; GitHub default display unprofessional | Medium | Added English `README.md`, moved Chinese to `README.zh-CN.md` |
+| A5 | README existed in one language only, with no way to switch | Medium | Chinese `README.md` is the repository default (owner's preference); English translation kept in sync at `README.en.md`, with cross-links in both |
 | A6 | README/code referenced ~15 non-existent docs (`PROTOCOL.md`, `SESSION_MODEL.md`, `COMPATIBILITY.md`, …) | High | Created all referenced docs under `docs/` |
 | A7 | **Data race** in the relay: `cleanupAsksFor()` read the lazily created `asks` / `connTokens` fields while `tokenStore()` wrote them from another goroutine | High | Found by `go test -race` in CI. Lazy creation is now mutex-guarded and the teardown path uses a non-allocating accessor; `-race` is green |
 | A8 | `gofmt` drift in 14 relay files | Low | Formatted, and CI now enforces `gofmt -l` |

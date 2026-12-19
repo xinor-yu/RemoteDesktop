@@ -7,7 +7,7 @@ publishable open-source project, without hiding any of its real limitations.
 
 | Area | Delivered |
 |---|---|
-| Repository | English `README.md` + Chinese `README.zh-CN.md`, MIT `LICENSE`, `.gitignore`, `.gitattributes`, GitHub Actions CI |
+| Repository | Chinese `README.md` (default display) + English `README.en.md`, MIT `LICENSE`, `.gitignore`, `.gitattributes`, GitHub Actions CI |
 | Documentation | `docs/` — architecture, protocol, session model, security, build/deploy, testing, compatibility, known issues, user guide |
 | Release docs | `docs/release/` — this report + audit, feature matrix, architecture, security report, test report, release checklist, resume |
 | Resume | `docs/resume/` — Chinese + English paste-ready project descriptions, highlights, and honest disclosure |
